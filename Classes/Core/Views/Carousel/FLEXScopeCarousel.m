@@ -100,7 +100,10 @@ NSString * const kCarouselCellReuseIdentifier = @"kCarouselCellReuseIdentifier";
 - (void)drawRect:(CGRect)rect {
     [super drawRect:rect];
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     CGFloat width = 1.f / UIScreen.mainScreen.scale;
+#pragma clang diagnostic pop
 
     // Draw hairline
     CGContextRef context = UIGraphicsGetCurrentContext();

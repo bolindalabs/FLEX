@@ -8692,6 +8692,8 @@ static const u_int8_t FLEXHierarchyIndentPattern3x[] = {
 
 @implementation FLEXResources
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 #define FLEXImage(base) ( \
     (UIScreen.mainScreen.scale > 1.5) ? \
         ( (UIScreen.mainScreen.scale > 2.5) ? \
@@ -8700,6 +8702,7 @@ static const u_int8_t FLEXHierarchyIndentPattern3x[] = {
         ) : \
         nil \
 )
+#pragma clang diagnostic pop
 
 #define FLEXImageTemplate(base) ([FLEXImage(base) imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate])
 

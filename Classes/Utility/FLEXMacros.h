@@ -42,12 +42,18 @@ extern BOOL FLEXConstructorsShouldRun(void);
 
 /// Rounds down to the nearest "point" coordinate
 NS_INLINE CGFloat FLEXFloor(CGFloat x) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     return floor(UIScreen.mainScreen.scale * (x)) / UIScreen.mainScreen.scale;
+#pragma clang diagnostic pop
 }
 
 /// Returns the given number of points in pixels
 NS_INLINE CGFloat FLEXPointsToPixels(CGFloat points) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     return points / UIScreen.mainScreen.scale;
+#pragma clang diagnostic pop
 }
 
 /// Creates a CGRect with all members rounded down to the nearest "point" coordinate

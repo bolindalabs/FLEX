@@ -55,7 +55,10 @@
         self.backgroundColorCheckerPatternView = [UIView new];
         self.backgroundColorCheckerPatternView.clipsToBounds = YES;
         self.backgroundColorCheckerPatternView.layer.borderColor = FLEXColor.tertiaryBackgroundColor.CGColor;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
         self.backgroundColorCheckerPatternView.layer.borderWidth = 2.f / UIScreen.mainScreen.scale;
+#pragma clang diagnostic pop
         self.backgroundColorCheckerPatternView.backgroundColor = checkerPatternColor;
         [self.contentView addSubview:self.backgroundColorCheckerPatternView];
         self.viewBackgroundColorView = [UIView new];

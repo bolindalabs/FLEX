@@ -1020,7 +1020,10 @@ typedef NS_ENUM(NSUInteger, FLEXExplorerMode) {
 - (BOOL)handleDownArrowKeyPressed {
     if (self.currentMode == FLEXExplorerModeMove) {
         CGRect frame = self.selectedView.frame;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
         frame.origin.y += 1.0 / UIScreen.mainScreen.scale;
+#pragma clang diagnostic pop
         self.selectedView.frame = frame;
     } else if (self.currentMode == FLEXExplorerModeSelect && self.viewsAtTapPoint.count > 0) {
         NSInteger selectedViewIndex = [self.viewsAtTapPoint indexOfObject:self.selectedView];
@@ -1037,7 +1040,10 @@ typedef NS_ENUM(NSUInteger, FLEXExplorerMode) {
 - (BOOL)handleUpArrowKeyPressed {
     if (self.currentMode == FLEXExplorerModeMove) {
         CGRect frame = self.selectedView.frame;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
         frame.origin.y -= 1.0 / UIScreen.mainScreen.scale;
+#pragma clang diagnostic pop
         self.selectedView.frame = frame;
     } else if (self.currentMode == FLEXExplorerModeSelect && self.viewsAtTapPoint.count > 0) {
         NSInteger selectedViewIndex = [self.viewsAtTapPoint indexOfObject:self.selectedView];
@@ -1054,7 +1060,10 @@ typedef NS_ENUM(NSUInteger, FLEXExplorerMode) {
 - (BOOL)handleRightArrowKeyPressed {
     if (self.currentMode == FLEXExplorerModeMove) {
         CGRect frame = self.selectedView.frame;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
         frame.origin.x += 1.0 / UIScreen.mainScreen.scale;
+#pragma clang diagnostic pop
         self.selectedView.frame = frame;
         return YES;
     }
@@ -1065,7 +1074,10 @@ typedef NS_ENUM(NSUInteger, FLEXExplorerMode) {
 - (BOOL)handleLeftArrowKeyPressed {
     if (self.currentMode == FLEXExplorerModeMove) {
         CGRect frame = self.selectedView.frame;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
         frame.origin.x -= 1.0 / UIScreen.mainScreen.scale;
+#pragma clang diagnostic pop
         self.selectedView.frame = frame;
         return YES;
     }
